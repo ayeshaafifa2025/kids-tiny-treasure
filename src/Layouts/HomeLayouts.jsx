@@ -8,6 +8,7 @@ const HomeLayouts = () => {
         <div>
             <header>
                 <Header></Header>
+              
             </header>
             <main>
                 <section></section>

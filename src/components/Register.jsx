@@ -1,11 +1,13 @@
 import React, { use, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 
 const Register = () => {
     const{createUser, setUser} = use(AuthContext);
     const[passwordError , setPasswordError]= useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
     const handleRegister=(e)=>{
         e.preventDefault();
@@ -17,7 +19,7 @@ const Register = () => {
         const lowerCaseRegex =/[a-z]/;
 
 
-
+    
 
         if(password.length<8){
       setPasswordError(" password should be more than eight characters")
@@ -33,6 +35,8 @@ return;
   } 
   else {
     setPasswordError("");
+
+     
   }
     
 
@@ -59,6 +63,11 @@ return;
         
 
     }
+
+    const handleTogglePasswordShow = (event) => {
+        event.preventDefault();
+        setShowPassword(!showPassword);
+    }
     return (
       
       <div>
@@ -84,7 +93,18 @@ return;
           <input type="email"  name="email" className="input" placeholder="Email" required />
           {/* password */}
           <label className="label">Password</label>
-          <input type="password"  name="password" className="input" placeholder="Password" required />
+          {/* <input type="password"  name="password" className="input" placeholder="Password" required /> */}
+          <div className='relative'>
+                                    <input
+                                        type={showPassword ? 'text' : 'password'}
+                                        name='password'
+                                        className="input" placeholder="Password" />
+                                    <button
+                                        onClick={handleTogglePasswordShow}
+                                        className="btn btn-xs top-2 right-5 absolute">
+                                        {showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>}
+                                    </button>
+                                </div>
           {
             passwordError && <p className='text-red-600'>{passwordError}</p>
           }

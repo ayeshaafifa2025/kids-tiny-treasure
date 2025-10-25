@@ -1,9 +1,14 @@
-import React, { use, useState } from 'react';
+import React, { use, useRef, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { auth } from '../firebase/firebase.config';
 
 const Login = () => {
   const[error,setError] =useState("");
+  const emailRef = useRef();
+  const [showPassword, setShowPassword] = useState(false);
   const {signIn} = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
@@ -19,6 +24,11 @@ const Login = () => {
         .then(result=>{
           const user = result.user;
           console.log(user);
+          form.reset();
+          if(!result.user.emailVerified){
+            alert (' Please verify your email address')
+
+          }
           navigate(`${location.state?location.state:"/"}`)
           
         })
@@ -29,7 +39,22 @@ const Login = () => {
         setError(errorCode)
       });
   };
+const handleTogglePasswordShow = (event) => {
+        event.preventDefault();
+        setShowPassword(!showPassword);
+    }
 
+    const  handleForgetPassword =()=>{
+     
+      const email = emailRef.current.value;
+       console.log(' Forgot password clicked' , email)
+       sendPasswordResetEmail(auth, email)
+       .then(()=>{
+        alert(' Check your email')
+
+       })
+       .catch()
+    }
     return (
         <div className="hero bg-base-200 min-h-screen">
   <div className="hero-content flex-col lg:flex-row-reverse">
@@ -43,11 +68,22 @@ const Login = () => {
           <fieldset className="fieldset">
           {/* email */}
           <label className="label">Email</label>
-          <input name="email" type="email" className="input" placeholder="Email" required />
+          <input name="email" type="email" ref={emailRef}  className="input" placeholder="Email" required />
           {/* password */}
           <label className="label">Password</label>
-          <input type="password" name="password" className="input" placeholder="Password" required />
-          <div><a className="link link-hover">Forgot password?</a></div>
+          {/* <input type="password" name="password" className="input" placeholder="Password" required /> */}
+          <div className='relative'>
+                   <input
+                       type={showPassword ? 'text' : 'password'}
+                       name='password'
+                                                  className="input" placeholder="Password" />
+                   <button
+                  onClick={handleTogglePasswordShow}
+                  className="btn btn-xs top-2 right-5 absolute">
+                  {showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>}
+                                              </button>
+                                          </div>
+          <div onClick={handleForgetPassword}><a className="link link-hover">Forgot password?</a></div>
           {
             error && <p className='text-red-700 text-center'>{error}</p>
           }

@@ -2,6 +2,7 @@ import React, { use, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { sendEmailVerification } from 'firebase/auth';
 
 
 const Register = () => {
@@ -49,7 +50,12 @@ return;
     
     const user = result.user;
     console.log(user);
+    form.reset()
     setUser(user);
+    sendEmailVerification(result.user)
+    .then(()=>{
+      alert('verify email address')
+    })
     
     
   })
@@ -95,14 +101,14 @@ return;
           <label className="label">Password</label>
           {/* <input type="password"  name="password" className="input" placeholder="Password" required /> */}
           <div className='relative'>
-                                    <input
-                                        type={showPassword ? 'text' : 'password'}
-                                        name='password'
+         <input
+             type={showPassword ? 'text' : 'password'}
+             name='password'
                                         className="input" placeholder="Password" />
-                                    <button
-                                        onClick={handleTogglePasswordShow}
-                                        className="btn btn-xs top-2 right-5 absolute">
-                                        {showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>}
+         <button
+        onClick={handleTogglePasswordShow}
+        className="btn btn-xs top-2 right-5 absolute">
+        {showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>}
                                     </button>
                                 </div>
           {

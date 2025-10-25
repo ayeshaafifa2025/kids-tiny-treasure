@@ -1,10 +1,11 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
 
 
 const Register = () => {
     const{createUser, setUser} = use(AuthContext);
+    const[passwordError , setPasswordError]= useState("");
     const navigate = useNavigate();
     const handleRegister=(e)=>{
         e.preventDefault();
@@ -12,6 +13,29 @@ const Register = () => {
         const form= e.target;
         const email = form.email.value;
         const password = form.password.value;
+        const upperCaseRegex =/[A-Z]/;
+        const lowerCaseRegex =/[a-z]/;
+
+
+
+
+        if(password.length<8){
+      setPasswordError(" password should be more than eight characters")
+      return;
+    }
+    else if(!upperCaseRegex.test(password)){
+      setPasswordError(' Password must contain at least one upper case letter')
+return;
+    }
+     else if (!lowerCaseRegex.test(password)) {
+    setPasswordError("Password must contain at least one lower case letter");
+    return;
+  } 
+  else {
+    setPasswordError("");
+  }
+    
+
         const name = form.name.value;
         const photoUrl = form.photoUrl.value;
         console.log({name, photoUrl,email,password});
@@ -22,6 +46,7 @@ const Register = () => {
     const user = result.user;
     console.log(user);
     setUser(user);
+    
     
   })
   .catch((error) => {
@@ -60,6 +85,9 @@ const Register = () => {
           {/* password */}
           <label className="label">Password</label>
           <input type="password"  name="password" className="input" placeholder="Password" required />
+          {
+            passwordError && <p className='text-red-600'>{passwordError}</p>
+          }
    
           <button type='submit' className="btn btn-neutral mt-4">Register</button>
           <p className="font-semibold text-center pt-5">

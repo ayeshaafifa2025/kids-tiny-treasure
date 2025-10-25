@@ -1,13 +1,25 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use } from 'react';
+import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
 // import navPhoto from '../assets/logo.jpg'
 
 const NavBar = () => {
+    const {user,logOut}= use(AuthContext);
+    const handleLogOut = () => {
+    console.log("user trying to LogOut");
+    logOut()
+      .then(() => {
+        alert("You Logged Out successfully");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
     return (
         <div className='flex justify-between items-center'>
             <div>
                 {/* <img src={navPhoto} className='max-width-[20px] max-height-[20px] rounded-full' alt="" /> */}
-                <h2>Tiny Treasure <br />-Discover joyful toys for kids
+                <h2>{user && user.email}
 </h2>
 
 </div>
@@ -16,7 +28,15 @@ const NavBar = () => {
                 <NavLink to={"/about"}>About</NavLink>
                 <NavLink to={"/career"}>Career</NavLink>
             </div>
-            <div className='btn btn-secondary'>Sign in</div>
+             {user ? (
+          <button onClick={handleLogOut} className="btn btn-primary px-10 ">
+            LogOut
+          </button>
+        ) : (
+          <Link to="/auth/login" className="btn btn-primary px-10 ">
+            Login
+          </Link>
+        )}
         </div>
     );
 };

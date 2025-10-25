@@ -1,20 +1,27 @@
 import React, { use } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
+import { Link, useNavigate } from 'react-router';
+
 
 const Register = () => {
-    const{createUser} = use(AuthContext);
+    const{createUser, setUser} = use(AuthContext);
+    const navigate = useNavigate();
     const handleRegister=(e)=>{
         e.preventDefault();
         console.log(e.target);
         const form= e.target;
         const email = form.email.value;
         const password = form.password.value;
-        console.log(email, password);
+        const name = form.name.value;
+        const photoUrl = form.photoUrl.value;
+        console.log({name, photoUrl,email,password});
         createUser(email,password)
         .then((result) => {
+          navigate("/");
     
     const user = result.user;
     console.log(user);
+    setUser(user);
     
   })
   .catch((error) => {
@@ -28,7 +35,9 @@ const Register = () => {
 
     }
     return (
-        <div>
+      
+      <div>
+<div>
             <div className="hero bg-base-200 min-h-screen">
   <div className="hero-content flex-col lg:flex-row-reverse">
     <div className="text-center lg:text-left">
@@ -39,12 +48,26 @@ const Register = () => {
       <div className="card-body">
         <form onSubmit={handleRegister} >
             <fieldset className="fieldset">
+              {/* name */}
+              <label className="label">name</label>
+          <input type="text"  name="name" className="input" placeholder="name" required />
+          {/* photo url */}
+          <label className="label">photoUrl</label>
+          <input type="text"  name="photoUrl" className="input" placeholder="photoUrl" required />
+          {/* email */}
           <label className="label">Email</label>
-          <input type="email" required name="email" className="input" placeholder="Email" />
+          <input type="email"  name="email" className="input" placeholder="Email" required />
+          {/* password */}
           <label className="label">Password</label>
-          <input type="password" required name="password" className="input" placeholder="Password" />
+          <input type="password"  name="password" className="input" placeholder="Password" required />
    
           <button type='submit' className="btn btn-neutral mt-4">Register</button>
+          <p className="font-semibold text-center pt-5">
+              Already Have An Account ?{" "}
+              <Link className="text-secondary" to="/auth/login">
+                Login
+              </Link>
+            </p>
         </fieldset>
         </form>
       </div>
@@ -52,6 +75,8 @@ const Register = () => {
   </div>
 </div>
         </div>
+      </div>
+        
     );
 };
 

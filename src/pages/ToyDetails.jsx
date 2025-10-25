@@ -7,7 +7,7 @@ const ToyDetails = () => {
     const data= useLoaderData();
     const{toyId} = useParams();
     const [findToy , setFindToy] = useState({});
-    console.log(data, toyId);
+    // console.log(data, toyId);
     useEffect(()=>{
         const toyDetails = data.find((toy)=> toy.toyId== toyId);
         setFindToy(toyDetails);

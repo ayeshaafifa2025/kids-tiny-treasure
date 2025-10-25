@@ -1,7 +1,7 @@
 import React from 'react';
 
 const ToyDetailsCard = ({findToy}) => {
-    console.log(findToy);
+    // console.log(findToy);
     const {toyId,toyName,price,rating,pictureURL,longDescription , sellerName, sellerEmail, availableQuantity, subCategory} = findToy;
 
     return (

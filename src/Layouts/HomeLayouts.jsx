@@ -21,14 +21,14 @@ const HomeLayouts = () => {
               
             </header>
             <main className='mx-auto my-3 *:border grid grid-cols-1 md:grid-cols-10 lg:grid-cols-15' >
-                <aside className='col-span-1 md:col-span-3 lg:col-span-5  text-center '>
+                <aside className='col-span-1 md:col-span-3 lg:col-span-5  text-center sticky top-0  h-fit'>
                     <LeftAside></LeftAside>
                 </aside>
                 <section className='col-span-1 md:col-span-4 lg:col-span-5 text-center'>
                     <Outlet></Outlet>
                 </section>
                 
-                <aside className='col-span-1 md:col-span-3 lg:col-span-5 text-center'><RightAside></RightAside></aside>
+                <aside className='col-span-1 md:col-span-3 lg:col-span-5 text-center sticky top-0 h-fit'><RightAside></RightAside></aside>
                 
             </main>
         <footer>

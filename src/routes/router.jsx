@@ -5,6 +5,7 @@ import Register from "../components/Register";
 import Home from "../pages/Home";
 import Toys from "../pages/Toys";
 import ToyDetails from "../pages/ToyDetails";
+import PrivateRoute from "../provider/PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -23,7 +24,9 @@ const router = createBrowserRouter([
     {
          loader:()=>fetch("/toyDetails.json"),
         path :"/toy-details/:toyId",
-        element: <ToyDetails></ToyDetails>
+        element: <PrivateRoute>
+            <ToyDetails></ToyDetails>
+        </PrivateRoute>
        
 
     },
@@ -40,7 +43,7 @@ const router = createBrowserRouter([
         element: <h3>Error404</h3>
     },
     {
-        path: "/register",
+        path: "auth/register",
         element: <Register></Register>
     }
 ]);

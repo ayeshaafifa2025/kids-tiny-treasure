@@ -2,10 +2,24 @@ import React, { use, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { sendEmailVerification } from 'firebase/auth';
+import { GoogleAuthProvider, sendEmailVerification, signInWithPopup } from 'firebase/auth';
+import { auth } from '../firebase/firebase.config';
 
-
+const Provider = new GoogleAuthProvider();
 const Register = () => {
+  const handleGoggleSignIn=()=>{
+      // console.log(' Trying to sign in with Google')
+      signInWithPopup(auth, Provider)
+      .then(result =>{
+        console.log(result);
+      })
+      .catch(error=>{
+        console.log(error)
+      })
+  
+    }
+
+
     const{createUser, setUser} = use(AuthContext);
     const[passwordError , setPasswordError]= useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -116,6 +130,7 @@ return;
           }
    
           <button type='submit' className="btn btn-neutral mt-4">Register</button>
+          
           <p className="font-semibold text-center pt-5">
               Already Have An Account ?{" "}
               <Link className="text-secondary" to="/auth/login">
@@ -126,8 +141,11 @@ return;
         </form>
       </div>
     </div>
+      <button onClick={handleGoggleSignIn} type='submit' className="btn btn-neutral  mt-4"> Sign in with Google account </button>
   </div>
+
 </div>
+
         </div>
       </div>
         

@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
-// import navPhoto from '../assets/logo.jpg'
+import userImg from '../assets/user 1.png'
 
 const NavBar = () => {
     const {user,logOut}= use(AuthContext);
@@ -28,7 +28,9 @@ const NavBar = () => {
                 <NavLink to={"/about"}>About</NavLink>
                 <NavLink to={"/career"}>Career</NavLink>
             </div>
-             {user ? (
+            <div className='flex gap-2 justify-between items-center'>
+                <img src={userImg} alt="" />
+      {user ? (
           <button onClick={handleLogOut} className="btn btn-primary px-10 ">
             LogOut
           </button>
@@ -37,6 +39,8 @@ const NavBar = () => {
             Login
           </Link>
         )}
+            </div>
+             
         </div>
     );
 };

@@ -6,6 +6,7 @@ import Home from "../pages/Home";
 import Toys from "../pages/Toys";
 import ToyDetails from "../pages/ToyDetails";
 import PrivateRoute from "../provider/PrivateRoute";
+import AuthLayout from "../Layouts/AuthLayout";
 
 const router = createBrowserRouter([
     {
@@ -17,8 +18,6 @@ const router = createBrowserRouter([
              path:"/",
             element: <Home></Home>
         }
-
-           
         ]
     },
     {
@@ -32,19 +31,24 @@ const router = createBrowserRouter([
     },
     {
         path: "/auth",
-        element: <h2 className="text-red-500" >this is authentication layout</h2>
-    },
-    {
+        element: <AuthLayout></AuthLayout>,
+        children:[
+
+             {
         path: "/auth/login",
         element: <Login></Login>
     },
     {
-        path: "/*",
-        element: <h3>Error404</h3>
-    },
-    {
-        path: "auth/register",
+        path: "/auth/register",
         element: <Register></Register>
     }
+        ]
+    },
+   
+    {
+        path: "/*",
+        element: <h3>Error404</h3>
+    }
+    
 ]);
 export default router;

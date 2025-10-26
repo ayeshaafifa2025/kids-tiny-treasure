@@ -2,8 +2,9 @@ import React, { use, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { GoogleAuthProvider, sendEmailVerification, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider,  signInWithPopup } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
+import { toast } from 'react-toastify';
 
 const Provider = new GoogleAuthProvider();
 const Register = () => {
@@ -20,7 +21,7 @@ const Register = () => {
     }
 
 
-    const{createUser, setUser} = use(AuthContext);
+    const{createUser, setUser,updateUser} = use(AuthContext);
     const[passwordError , setPasswordError]= useState("");
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
@@ -64,19 +65,28 @@ return;
     
     const user = result.user;
     console.log(user);
-    form.reset()
-    setUser(user);
-    sendEmailVerification(result.user)
-    .then(()=>{
-      alert('verify email address')
+    form.reset();
+    toast(" Registration successful");
+    updateUser({displayName: name , photoURL:photoUrl }).then(()=>{
+setUser({...user,displayName: name , photoURL:photoUrl});
     })
+    .catch((error)=>{
+console.log(error);
+setUser(user)
+    });
+
+    
+    // sendEmailVerification(result.user)
+    // .then(()=>{
+    //   alert('verify email address')
+    // })
     
     
   })
   .catch((error) => {
     // const errorCode = error.code;
     const errorMessage = error.message;
-    alert(errorMessage);
+    toast(errorMessage);
     // ..
   });
 
@@ -93,7 +103,7 @@ return;
       <div>
 <div>
             <div className="hero bg-base-200 min-h-screen">
-  <div className="hero-content flex-col lg:flex-row-reverse">
+  <div className="hero-content flex-col ">
     <div className="text-center lg:text-left">
       <h1 className="text-5xl font-bold">Register now!</h1>
       

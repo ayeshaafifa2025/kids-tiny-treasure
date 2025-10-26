@@ -7,6 +7,16 @@ import Toys from "../pages/Toys";
 import ToyDetails from "../pages/ToyDetails";
 import PrivateRoute from "../provider/PrivateRoute";
 import AuthLayout from "../Layouts/AuthLayout";
+import Profile from "../components/Profile";
+import User from "../Layouts/User";
+import QuickLinks from "../Layouts/QuickLinks";
+import About from "../components/About";
+import Contact from "../components/Contact";
+import Terms from "../components/Terms";
+import Privacy from "../components/Privacy";
+import Coupons from "../components/Coupons";
+import Special from "../Layouts/Special";
+
 
 const router = createBrowserRouter([
     {
@@ -30,6 +40,28 @@ const router = createBrowserRouter([
 
     },
     {
+        path: '/person',
+        element: <PrivateRoute><User></User></PrivateRoute>,
+        children:[
+            {
+                path : '/person/profile',
+        element:  <Profile></Profile>
+            }
+
+        ]
+    },
+    { path : '/special',
+        element: <PrivateRoute> <Special></Special></PrivateRoute>,
+        children:[
+            {
+                path: '/special/coupons',
+                element: <Coupons></Coupons>
+            }
+        ]
+
+    },
+    
+    {
         path: "/auth",
         element: <AuthLayout></AuthLayout>,
         children:[
@@ -48,6 +80,32 @@ const router = createBrowserRouter([
     {
         path: "/*",
         element: <h3>Error404</h3>
+    }
+    ,
+    
+    {
+        path: "/quick",
+        element: <QuickLinks></QuickLinks>,
+        children:[
+
+             {
+        path: "/quick/about",
+        element: <About></About>
+    },
+    {
+        path: "/quick/contact",
+        element: <Contact></Contact>
+    },
+    {
+        path: "/quick/terms",
+        element: <Terms></Terms>
+    },
+    {
+        path: "/quick/privacy",
+        element: <Privacy></Privacy>
+    }
+        ]
+        
     }
     
 ]);

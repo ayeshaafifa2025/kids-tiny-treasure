@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { GoogleAuthProvider, sendPasswordResetEmail, signInWithPopup } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
+import NavBar from './NavBar';
+import { toast } from 'react-toastify';
 
 const Provider = new GoogleAuthProvider();
 const Login = () => {
@@ -38,10 +40,11 @@ const Login = () => {
           const user = result.user;
           console.log(user);
           form.reset();
-          if(!result.user.emailVerified){
-            alert (' Please verify your email address')
+          toast("Login successful! Welcome back.");
+          // if(!result.user.emailVerified){
+          //   alert (' Please verify your email address')
 
-          }
+          // }
           navigate(`${location.state?location.state:"/"}`)
           
         })
@@ -63,14 +66,15 @@ const handleTogglePasswordShow = (event) => {
        console.log(' Forgot password clicked' , email)
        sendPasswordResetEmail(auth, email)
        .then(()=>{
-        alert(' Check your email')
+        toast(' Check your email')
 
        })
        .catch()
     }
     return (
-        <div className="hero bg-base-200 min-h-screen">
-  <div className="hero-content flex-col lg:flex-row-reverse">
+
+      <div className="hero bg-base-200 min-h-screen">
+  <div className="hero-content flex-col">
     <div className="text-center lg:text-left">
       <h1 className="text-5xl font-bold">Login now!</h1>
       
@@ -118,6 +122,9 @@ const handleTogglePasswordShow = (event) => {
   </div>
   
 </div>
+      
+
+        
 
  
  

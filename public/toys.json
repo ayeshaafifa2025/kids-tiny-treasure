@@ -88,5 +88,26 @@
     "pictureURL": "https://i.ibb.co.com/XxgtJDFG/Magic-block-avif.jpg",
     "shortDescription": "Transparent magnetic tiles that let children build towers, shapes, and creative designs.",
     "discoverMore": "Discover More"
-  }
+  },
+  {
+    "toyId": 11,
+    "toyName": "Wooden Train Set",
+    "price": "BDT 1200",
+    "rating": 4.8,
+    "pictureURL": "https://i.ibb.co.com/jvxXd2kX/Wooden-train-set.jpg",
+    "shortDescription": "Classic wooden train set with tracks, engine, and carriages for imaginative play.",
+    "discoverMore": "Discover More"
+},
+{
+    "toyId": 12,
+    "toyName": "Puzzle Cube Set",
+    "price": "BDT 800",
+    "rating": 4.6,
+    "pictureURL": "https://i.ibb.co.com/Z6GRJC4F/Puzzle-Cube-set.jpg",
+    "shortDescription": "Colorful puzzle cubes that enhance problem-solving and logical thinking skills.",
+    "discoverMore": "Discover More"
+}
+
+
+
 ]

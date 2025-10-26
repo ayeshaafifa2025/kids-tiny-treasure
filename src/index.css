@@ -67,6 +67,11 @@ button:focus-visible {
   }
 } */
 
+.nav-link.active {
+  color: white;
+  border-bottom: 2px solid white;
+}
+
 @import "tailwindcss";
 @plugin "daisyui";
 

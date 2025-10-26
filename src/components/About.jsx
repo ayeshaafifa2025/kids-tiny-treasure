@@ -1,8 +1,16 @@
 import React from 'react';
+import { Helmet } from 'react-helmet';
 
 const About = () => {
     return (
-        <div>
+
+      <div>
+        <Helmet>
+          <title>
+            About us page
+          </title>
+        </Helmet>
+ <div>
             <div className="max-w-4xl mx-auto px-6 py-10">
   <h1 className="text-3xl font-bold mb-6">About Tiny Treasure</h1>
   <p className="mb-4">
@@ -20,6 +28,8 @@ const About = () => {
 </div>
 
         </div>
+      </div>
+       
     );
 };
 

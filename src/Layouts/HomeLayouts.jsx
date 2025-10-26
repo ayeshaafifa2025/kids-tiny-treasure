@@ -9,9 +9,14 @@ import Feature from '../components/Feature';
 import Offers from '../components/Offers';
 import Slider from '../components/Slider';
 
+
 const HomeLayouts = () => {
     return (
         <Container>
+
+            
+
+
             <div>
             <header>
                 <nav>

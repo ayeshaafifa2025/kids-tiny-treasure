@@ -1,7 +1,18 @@
 import React from 'react';
+import { Helmet } from 'react-helmet';
 
 const Privacy = () => {
     return (
+
+      <div>
+        <Helmet>
+          <title>
+            Privacy Policy
+          </title>
+
+        </Helmet>
+
+
         <div>
             <div className="max-w-4xl mx-auto px-6 py-10">
   <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
@@ -26,6 +37,8 @@ const Privacy = () => {
 </div>
 
         </div>
+      </div>
+        
     );
 };
 

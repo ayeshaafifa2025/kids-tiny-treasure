@@ -5,6 +5,7 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { GoogleAuthProvider,  signInWithPopup } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
 import { toast } from 'react-toastify';
+import { Helmet } from 'react-helmet';
 
 const Provider = new GoogleAuthProvider();
 const Register = () => {
@@ -12,10 +13,10 @@ const Register = () => {
       // console.log(' Trying to sign in with Google')
       signInWithPopup(auth, Provider)
       .then(result =>{
-        console.log(result);
+        // console.log(result);
       })
       .catch(error=>{
-        console.log(error)
+        // console.log(error)
       })
   
     }
@@ -27,7 +28,7 @@ const Register = () => {
     const navigate = useNavigate();
     const handleRegister=(e)=>{
         e.preventDefault();
-        console.log(e.target);
+        // console.log(e.target);
         const form= e.target;
         const email = form.email.value;
         const password = form.password.value;
@@ -58,20 +59,20 @@ return;
 
         const name = form.name.value;
         const photoUrl = form.photoUrl.value;
-        console.log({name, photoUrl,email,password});
+        // console.log({name, photoUrl,email,password});
         createUser(email,password)
         .then((result) => {
           navigate("/");
     
     const user = result.user;
-    console.log(user);
+    // console.log(user);
     form.reset();
     toast(" Registration successful");
     updateUser({displayName: name , photoURL:photoUrl }).then(()=>{
 setUser({...user,displayName: name , photoURL:photoUrl});
     })
     .catch((error)=>{
-console.log(error);
+// console.log(error);
 setUser(user)
     });
 
@@ -99,8 +100,19 @@ setUser(user)
         setShowPassword(!showPassword);
     }
     return (
-      
+
+
       <div>
+
+        <Helmet>
+          <title>
+            Register Page
+          </title>
+        </Helmet>
+
+
+
+        <div>
 <div>
             <div className="hero bg-base-200 min-h-screen">
   <div className="hero-content flex-col ">
@@ -158,6 +170,10 @@ setUser(user)
 
         </div>
       </div>
+
+      </div>
+      
+      
         
     );
 };

@@ -16,6 +16,7 @@ import Terms from "../components/Terms";
 import Privacy from "../components/Privacy";
 import Coupons from "../components/Coupons";
 import Special from "../Layouts/Special";
+import ForgetPassword from "../components/ForgetPassword";
 
 
 const router = createBrowserRouter([
@@ -73,6 +74,10 @@ const router = createBrowserRouter([
     {
         path: "/auth/register",
         element: <Register></Register>
+    },
+    {
+        path: '/auth/forgetPassword',
+        element: <ForgetPassword></ForgetPassword>
     }
         ]
     },

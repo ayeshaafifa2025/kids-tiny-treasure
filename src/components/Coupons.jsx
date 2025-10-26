@@ -1,8 +1,12 @@
 import React from 'react';
 
+
 const Coupons = () => {
     return (
-        <div>
+<div>
+    
+
+    <div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
   <div className="bg-gradient-to-r from-pink-400 to-purple-400 text-white p-6 rounded-2xl shadow-lg hover:scale-105 transform transition duration-300 flex flex-col justify-between">
     <div>
@@ -61,6 +65,10 @@ const Coupons = () => {
 </div>
 
         </div>
+</div>
+
+
+        
     );
 };
 

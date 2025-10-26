@@ -2,10 +2,11 @@ import React, { use, useRef, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { GoogleAuthProvider, sendPasswordResetEmail, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
 import NavBar from './NavBar';
 import { toast } from 'react-toastify';
+import { Helmet } from 'react-helmet';
 
 const Provider = new GoogleAuthProvider();
 const Login = () => {
@@ -13,10 +14,10 @@ const Login = () => {
     // console.log(' Trying to sign in with Google')
     signInWithPopup(auth, Provider)
     .then(result =>{
-      console.log(result);
+      // console.log(result);
     })
     .catch(error=>{
-      console.log(error)
+      // console.log(error)
     })
 
   }
@@ -27,18 +28,18 @@ const Login = () => {
   const {signIn} = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
-  console.log(location);
+  // console.log(location);
   const handleLogin = (e) =>{
   
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
         const password = form.password.value;
-        console.log({email,password});
+        // console.log({email,password});
         signIn(email,password)
         .then(result=>{
           const user = result.user;
-          console.log(user);
+          // console.log(user);
           form.reset();
           toast("Login successful! Welcome back.");
           // if(!result.user.emailVerified){
@@ -60,18 +61,16 @@ const handleTogglePasswordShow = (event) => {
         setShowPassword(!showPassword);
     }
 
-    const  handleForgetPassword =()=>{
+    const  handleNavigateForgetPassword =()=>{
      
       const email = emailRef.current.value;
-       console.log(' Forgot password clicked' , email)
-       sendPasswordResetEmail(auth, email)
-       .then(()=>{
-        toast(' Check your email')
-
-       })
-       .catch()
+    navigate('/auth/forgetPassword', { state: { email } });
     }
     return (
+<div>
+  <Helmet>
+        <title>Login Page</title>
+      </Helmet>
 
       <div className="hero bg-base-200 min-h-screen">
   <div className="hero-content flex-col">
@@ -100,7 +99,7 @@ const handleTogglePasswordShow = (event) => {
                   {showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>}
                                               </button>
                                           </div>
-          <div onClick={handleForgetPassword}><a className="link link-hover">Forgot password?</a></div>
+          <div onClick={handleNavigateForgetPassword}><a className="link link-hover">Forgot password?</a></div>
           {
             error && <p className='text-red-700 text-center'>{error}</p>
           }
@@ -108,7 +107,7 @@ const handleTogglePasswordShow = (event) => {
           
 
           <p className="font-semibold text-center pt-5">
-              Dont’t Have An Account ?{" "}
+              Don’t Have An Account ?{" "}
               <Link className="text-secondary" to="/auth/register">
                 Register
               </Link>
@@ -122,6 +121,11 @@ const handleTogglePasswordShow = (event) => {
   </div>
   
 </div>
+
+</div>
+      
+
+      
       
 
         

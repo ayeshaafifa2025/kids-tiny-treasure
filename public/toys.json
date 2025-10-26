@@ -4,108 +4,120 @@
     "toyName": "Lego Classic Bricks",
     "price": "BDT 1200",
     "rating": 4.7,
+    "availableQuantity": 75,
     "pictureURL": "https://i.ibb.co.com/whpnJZgn/legobricks2.jpg",
     "shortDescription": "Colorful Lego bricks that encourage creativity and problem-solving for children of all ages.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 2,
     "toyName": "Barbie Dream Doll",
     "price": "BDT 850",
     "rating": 4.6,
+    "availableQuantity": 120,
     "pictureURL": "https://i.ibb.co.com/rKrM24tk/barbie.jpg",
     "shortDescription": "Elegant Barbie doll with movable joints and stylish accessories for imaginative play.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 3,
     "toyName": "Hot Wheels Racing Car",
     "price": "BDT 600",
     "rating": 4.5,
+    "availableQuantity": 200,
     "pictureURL": "https://i.ibb.co.com/chBXRXcw/racingcar.jpg",
     "shortDescription": "Miniature racing car with smooth rolling wheels, perfect for fun and competitive races.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 4,
     "toyName": "Wooden Animal Puzzle",
     "price": "BDT 500",
     "rating": 4.7,
+    "availableQuantity": 60,
     "pictureURL": "https://i.ibb.co.com/tpCX3Xcf/woodenpuzzle.jpg",
     "shortDescription": "Eco-friendly wooden animal puzzle that develops cognitive and problem-solving skills.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 5,
     "toyName": "Remote Control Helicopter",
     "price": "BDT 1500",
     "rating": 4.4,
+    "availableQuantity": 50,
     "pictureURL": "https://i.ibb.co.com/LyzD9FM/shiny-blue-toy-helicopter-detailed-design-close-uphelicopter.webp",
     "shortDescription": "Lightweight RC helicopter with stable control and LED lights for thrilling flight adventures.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 6,
     "toyName": "Educational Math Blocks",
     "price": "BDT 700",
     "rating": 4.9,
+    "availableQuantity": 90,
     "pictureURL": "https://i.ibb.co.com/TBy2bDW7/mathblocks.webp",
     "shortDescription": "Colorful math blocks that make learning numbers fun and interactive for preschoolers.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 7,
     "toyName": "Teddy Bear Plush",
     "price": "BDT 500",
     "rating": 4.8,
+    "availableQuantity": 150,
     "pictureURL": "https://i.ibb.co.com/R4sDKkjZ/teadybear.jpg",
     "shortDescription": "Soft and huggable teddy bear that provides comfort and companionship to children.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 8,
     "toyName": "Play-Doh Fun Pack",
     "price": "BDT 600",
     "rating": 4.6,
+    "availableQuantity": 100,
     "pictureURL": "https://i.ibb.co.com/qTxn2PP/playdoh.jpg",
     "shortDescription": "Multiple colorful Play-Doh clay for children to shape, mold, and create imaginative figures.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 9,
     "toyName": "Mini Kitchen Set",
     "price": "BDT 1200",
     "rating": 4.5,
+    "availableQuantity": 80,
     "pictureURL": "https://i.ibb.co.com/VpMd4gP2/babyskitchen.jpg",
     "shortDescription": "Miniature kitchen set with utensils and food models for role-playing and creative play.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 10,
     "toyName": "Magnetic Building Tiles",
     "price": "BDT 1400",
     "rating": 4.9,
+    "availableQuantity": 70,
     "pictureURL": "https://i.ibb.co.com/XxgtJDFG/Magic-block-avif.jpg",
     "shortDescription": "Transparent magnetic tiles that let children build towers, shapes, and creative designs.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
   },
   {
     "toyId": 11,
     "toyName": "Wooden Train Set",
     "price": "BDT 1200",
     "rating": 4.8,
+    "availableQuantity": 50,
     "pictureURL": "https://i.ibb.co.com/jvxXd2kX/Wooden-train-set.jpg",
     "shortDescription": "Classic wooden train set with tracks, engine, and carriages for imaginative play.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
 },
 {
     "toyId": 12,
     "toyName": "Puzzle Cube Set",
     "price": "BDT 800",
     "rating": 4.6,
+    "availableQuantity": 100,
     "pictureURL": "https://i.ibb.co.com/Z6GRJC4F/Puzzle-Cube-set.jpg",
     "shortDescription": "Colorful puzzle cubes that enhance problem-solving and logical thinking skills.",
-    "discoverMore": "Discover More"
+    "discoverMore": "View More"
 }
 
 

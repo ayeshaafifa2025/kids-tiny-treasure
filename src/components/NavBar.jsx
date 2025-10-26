@@ -10,13 +10,13 @@ import { toast } from 'react-toastify';
 const NavBar = () => {
     const {user,loading,logOut}= use(AuthContext);
     const handleLogOut = () => {
-    console.log("user trying to LogOut");
+    // console.log("user trying to LogOut");
     logOut()
       .then(() => {
         toast("You Logged Out successfully");
       })
       .catch((error) => {
-        console.log(error);
+        // console.log(error);
       });
   };
     return (
@@ -30,7 +30,7 @@ const NavBar = () => {
                 <>
          <div className='mb-2 md:mb-0'>
                         <h2 className='text-2xl font-extrabold text-white tracking-wide'>
-                            {user ? user.email : "tiny treasure"}
+                            {user ? user.email : "Tiny treasure"}
                         </h2>
                     </div>
                     <div className='nav flex flex-col md:flex-row gap-2 md:gap-5 mb-2 md:mb-0 items-center'>
